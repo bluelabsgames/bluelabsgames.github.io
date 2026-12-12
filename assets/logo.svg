@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fd3ff"/>
+      <stop offset="0.5" stop-color="#2f6bff"/>
+      <stop offset="1" stop-color="#1c3fd0"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(18 32 34)">
+    <path d="M25 34 V48 a7 7 0 0 0 14 0 V34 Z" fill="url(#liquid)"/>
+    <path d="M25 14 V48 a7 7 0 0 0 14 0 V14" fill="rgba(159,212,255,0.08)" stroke="#9fc4ff" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="22.5" y1="14" x2="41.5" y2="14" stroke="#9fc4ff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="31" y="6" width="4.5" height="4.5" fill="#6fd3ff"/>
+  <rect x="38" y="2" width="3.5" height="3.5" fill="#4c8dff"/>
+  <rect x="41.5" y="9" width="3" height="3" fill="#9fe3ff"/>
+  <rect x="26" y="1.5" width="3" height="3" fill="#2f6bff"/>
+</svg>

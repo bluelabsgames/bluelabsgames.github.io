@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Labs Games</title>
+  <meta name="description" content="Blue Labs Games is an independent mobile game studio. Play Rentville on Google Play.">
+  <meta name="theme-color" content="#0b1230">
+  <meta property="og:title" content="Blue Labs Games">
+  <meta property="og:description" content="Independent mobile game studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bluelabsgames.github.io/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0b1230;
+      --bg-2: #111a42;
+      --card: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.10);
+      --text: #eef2ff;
+      --muted: #9aa6d1;
+      --accent: #4c8dff;
+      --accent-2: #6fd3ff;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(76, 141, 255, 0.22), transparent 60%),
+        radial-gradient(700px 420px at 110% 20%, rgba(111, 211, 255, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Üst bar */
+    header { padding: 22px 0; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand svg { width: 34px; height: 34px; flex: none; }
+    .brand span { font-weight: 700; letter-spacing: 0.18em; font-size: 14px; text-transform: uppercase; }
+    .lang { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--card-border); border-radius: 999px; padding: 3px; }
+    .lang button {
+      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+    /* Giriş */
+    .hero { padding: 56px 0 40px; display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr; }
+    .hero h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: clamp(16px, 2.4vw, 19px); max-width: 560px; margin: 0; }
+    .hero-mark { justify-self: center; width: min(150px, 40vw); }
+    @media (min-width: 760px) {
+      .hero { grid-template-columns: 1.4fr 1fr; padding: 80px 0 56px; }
+      .hero-mark { justify-self: end; width: 220px; }
+    }
+
+    /* Oyunlar */
+    section { padding: 24px 0 40px; }
+    h2 { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; font-weight: 700; }
+    .games { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .game {
+      display: flex; flex-direction: column; gap: 16px;
+      background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+      padding: 22px; transition: transform .2s ease, border-color .2s ease;
+    }
+    .game:hover { transform: translateY(-3px); border-color: rgba(111, 211, 255, 0.35); }
+    .game-top { display: flex; gap: 16px; align-items: center; }
+    .game img { width: 76px; height: 76px; border-radius: 18px; flex: none; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .game h3 { margin: 0 0 2px; font-size: 21px; }
+    .game .genre { color: var(--muted); font-size: 14px; margin: 0; }
+    .game p.desc { margin: 0; color: #cdd5f3; font-size: 15px; }
+    .play {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+      padding: 10px 18px; border-radius: 999px; transition: background .2s ease;
+    }
+    .play:hover { background: #3a7bf0; }
+    .play svg { width: 16px; height: 16px; }
+    .game.soon { align-items: center; justify-content: center; text-align: center; border-style: dashed; color: var(--muted); min-height: 110px; }
+    @media (min-width: 640px) { .game.soon { min-height: 180px; } }
+    .game.soon:hover { transform: none; border-color: var(--card-border); }
+
+    /* İletişim */
+    .contact {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+      padding: 26px 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between;
+    }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact a.mail { font-weight: 600; font-size: 17px; text-decoration: none; color: var(--accent-2); word-break: break-all; }
+    .contact a.mail:hover { text-decoration: underline; }
+
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    [data-lang-tr] { display: none; }
+    html[lang="tr"] [data-lang-tr] { display: revert; }
+    html[lang="tr"] [data-lang-en] { display: none; }
+    @media (prefers-reduced-motion: reduce) { .game, .play { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Blue Labs Games">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tube"/></svg>
+        <span>Blue Labs Games</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>
+          <span data-lang-en>Small studio,<br><em>playful</em> games.</span>
+          <span data-lang-tr>Küçük stüdyo,<br><em>eğlenceli</em> oyunlar.</span>
+        </h1>
+        <p data-lang-en>Blue Labs Games is an independent studio making relaxing, easy-to-learn mobile games you can enjoy anywhere.</p>
+        <p data-lang-tr>Blue Labs Games; her yerde keyifle oynanacak, öğrenmesi kolay, rahatlatıcı mobil oyunlar yapan bağımsız bir stüdyo.</p>
+      </div>
+      <svg class="hero-mark" viewBox="0 0 64 64" role="img" aria-label="Blue Labs Games logo"><use href="#tube"/></svg>
+    </div>
+
+    <section id="games" aria-labelledby="games-title">
+      <h2 id="games-title"><span data-lang-en>Our games</span><span data-lang-tr>Oyunlarımız</span></h2>
+      <div class="games">
+        <!-- Yeni oyun eklemek için bu <article> bloğunu kopyala: simge assets/ içine, bağlantı Play sayfası. -->
+        <article class="game">
+          <div class="game-top">
+            <img src="assets/rentville-icon.png" alt="Rentville icon" width="76" height="76">
+            <div>
+              <h3>Rentville</h3>
+              <p class="genre"><span data-lang-en>Landlord life simulation</span><span data-lang-tr>Ev sahibi simülasyonu</span></p>
+            </div>
+          </div>
+          <p class="desc" data-lang-en>Rent out your apartments, keep your tenants happy and grow from a single building into a whole neighborhood.</p>
+          <p class="desc" data-lang-tr>Apartmanını kirala, kiracılarını mutlu et, bir binadan koca mahalleye büyü.</p>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.bluelabsgames.rentville" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+            <span data-lang-en>Get it on Google Play</span><span data-lang-tr>Google Play'den indir</span>
+          </a>
+        </article>
+
+        <article class="game soon" aria-label="More games coming soon">
+          <p><span data-lang-en>More games coming soon…</span><span data-lang-tr>Yeni oyunlar yolda…</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span data-lang-en>Contact</span><span data-lang-tr>İletişim</span></h2>
+      <div class="contact">
+        <p><span data-lang-en>Questions, feedback or support — write to us.</span><span data-lang-tr>Soru, öneri ya da destek için bize yazın.</span></p>
+        <a class="mail" href="mailto:bluelabsgames@gmail.com">bluelabsgames@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year">2026</span> Blue Labs Games
+  </footer>
+
+  <!-- Şirket logosu: eğik cam tüp, mavi sıvı, yukarı fışkıran pikseller. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6fd3ff"/>
+        <stop offset="0.5" stop-color="#2f6bff"/>
+        <stop offset="1" stop-color="#1c3fd0"/>
+      </linearGradient>
+      <symbol id="tube" viewBox="0 0 64 64">
+        <g transform="rotate(18 32 34)">
+          <path d="M25 34 V48 a7 7 0 0 0 14 0 V34 Z" fill="url(#liquid)"/>
+          <path d="M25 14 V48 a7 7 0 0 0 14 0 V14" fill="rgba(159,212,255,0.08)" stroke="#cfe6ff" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="22.5" y1="14" x2="41.5" y2="14" stroke="#cfe6ff" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="28" y="37" width="2" height="9" rx="1" fill="rgba(255,255,255,0.45)"/>
+        </g>
+        <rect x="31" y="6" width="4.5" height="4.5" fill="#6fd3ff"/>
+        <rect x="38" y="2" width="3.5" height="3.5" fill="#4c8dff"/>
+        <rect x="41.5" y="9" width="3" height="3" fill="#9fe3ff"/>
+        <rect x="26" y="1.5" width="3" height="3" fill="#2f6bff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function setLang(l) {
+        root.lang = l;
+        document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
+        });
+        try { localStorage.setItem('lang', l); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var nav = (navigator.language || 'en').toLowerCase();
+      setLang(saved || (nav.indexOf('tr') === 0 ? 'tr' : 'en'));
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
