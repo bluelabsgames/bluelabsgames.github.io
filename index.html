@@ -68,7 +68,7 @@
     /* Oyunlar */
     section { padding: 24px 0 40px; }
     h2 { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; font-weight: 700; }
-    .games { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+    .games { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     @media (min-width: 760px) { .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .game {
       display: flex; flex-direction: column; gap: 16px;
@@ -103,6 +103,21 @@
     .shots a { border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); background: #0b1230; line-height: 0; }
     .shots img { width: 100%; height: auto; }
     .shots a:hover { border-color: rgba(111, 211, 255, 0.5); }
+    /* Tanıtım videosu: tıklanana kadar yalnız sitedeki küçük resim. */
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); background: #0b1230; }
+    .video a, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video a[hidden] { display: none; }
+    .video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video:hover { border-color: rgba(111, 211, 255, 0.5); }
+    .video a:focus-visible { outline: 3px solid var(--accent-2); outline-offset: -3px; }
+    .video .go {
+      position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
+      display: grid; place-items: center; background: rgba(11, 18, 48, 0.82); border: 2px solid #fff; color: #fff; transition: background .2s ease;
+    }
+    .video .go svg { width: 30px; height: 30px; margin-left: 4px; }
+    @media (max-width: 480px) { .video .go { width: 52px; height: 52px; margin: -32px 0 0 -26px; } .video .go svg { width: 23px; height: 23px; margin-left: 3px; } }
+    .video a:hover .go { background: var(--accent); }
+    .game p.video-note { margin: -8px 0 0; color: var(--muted); font-size: 13px; }
     .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: auto; }
     .policy { color: var(--muted); font-size: 14px; padding: 8px 0; text-underline-offset: 3px; }
     .policy:hover { color: var(--text); }
@@ -173,6 +188,15 @@
           </div>
           <p class="desc" data-lang-en>Rent out your apartments, keep your tenants happy and grow from a single building into a whole neighborhood.</p>
           <p class="desc" data-lang-tr>Apartmanını kirala, kiracılarını mutlu et, bir binadan koca mahalleye büyü.</p>
+          <!-- Video tıklanınca youtube-nocookie.com'dan yüklenir; küçük resimler sitede durur. -->
+          <div class="video" data-lang-en data-video="wwFKNjf-x00" data-title="Rentville trailer">
+            <a href="https://youtu.be/wwFKNjf-x00" target="_blank" rel="noopener" aria-label="Play the Rentville trailer"><img src="assets/shots/rentville-video-en.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span></a>
+          </div>
+          <div class="video" data-lang-tr data-video="J-RIZBcqIjg" data-title="Rentville tanıtım videosu">
+            <a href="https://youtu.be/J-RIZBcqIjg" target="_blank" rel="noopener" aria-label="Rentville tanıtım videosunu oynat"><img src="assets/shots/rentville-video-tr.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span></a>
+          </div>
+          <p class="video-note" data-lang-en>Playing loads the video from YouTube.</p>
+          <p class="video-note" data-lang-tr>Oynatınca video YouTube'dan yüklenir.</p>
           <div class="shots">
             <a data-lang-en data-shot href="assets/shots/rentville-apartman-en.webp"><img src="assets/shots/rentville-apartman-en.webp" alt="Rentville: apartment building with tenants" width="540" height="1080" loading="lazy" decoding="async"></a>
             <a data-lang-tr data-shot href="assets/shots/rentville-apartman-tr.webp"><img src="assets/shots/rentville-apartman-tr.webp" alt="Rentville: kiracılarıyla apartman" width="540" height="1080" loading="lazy" decoding="async"></a>
@@ -256,7 +280,15 @@
   <script>
     (function () {
       var root = document.documentElement;
+      // Oynayan videoyu kapat, küçük resme dön.
+      function stopVideos() {
+        document.querySelectorAll('[data-video] iframe').forEach(function (f) {
+          f.parentNode.querySelector('a').hidden = false;
+          f.remove();
+        });
+      }
       function setLang(l) {
+        if (root.lang !== l) stopVideos();
         root.lang = l;
         document.querySelectorAll('[data-set-lang]').forEach(function (b) {
           b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
@@ -269,6 +301,23 @@
       setLang(saved || (nav.indexOf('tr') === 0 ? 'tr' : 'en'));
       document.querySelectorAll('[data-set-lang]').forEach(function (b) {
         b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+      });
+      // Video yalnız tıklanınca yüklenir (JS yoksa bağlantı YouTube'u açar).
+      document.querySelectorAll('[data-video] a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          var box = a.parentNode, f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-video') +
+            '?autoplay=1&playsinline=1&rel=0&hl=' + root.lang;
+          f.title = box.getAttribute('data-title');
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          a.hidden = true;
+          box.appendChild(f);
+          f.focus();
+        });
       });
       // Ekran görüntüsünü sayfada büyüt (JS yoksa bağlantı görseli açar).
       var viewer = document.getElementById('viewer');
