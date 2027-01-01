@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blue Labs Games | Rentville &amp; String Duel</title>
-  <meta name="description" content="Blue Labs Games is an independent mobile game studio. Play Rentville: Landlord Simulator on Google Play. String Duel, a two-player string game on one phone, is coming soon.">
+  <meta name="description" content="Blue Labs Games is an independent mobile game studio. Play Rentville: Landlord Simulator and String Duel, a two-player string game on one phone, on Google Play.">
   <meta name="theme-color" content="#2f8fe8">
   <link rel="canonical" href="https://bluelabsgames.github.io/">
   <meta property="og:site_name" content="Blue Labs Games">
@@ -30,7 +30,7 @@
       if (l !== 'tr' && l !== 'en') l = (navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
       document.documentElement.lang = l;
       if (l === 'tr') {
-        document.querySelector('meta[name=description]').content = "Blue Labs Games bağımsız bir mobil oyun stüdyosudur. Rentville: Ev Sahibi & Kira Google Play'de. Aynı telefonda iki kişilik ip oyunu String Duel yakında.";
+        document.querySelector('meta[name=description]').content = "Blue Labs Games bağımsız bir mobil oyun stüdyosudur. Rentville: Ev Sahibi & Kira ve aynı telefonda iki kişilik ip oyunu String Duel Google Play'de.";
       }
     })();
   </script>
@@ -80,7 +80,6 @@ h1{font-size:clamp(33px,min(4.5vw,9svh),84px);color:#fff}h1 span span{display:bl
 .oz li{padding:10px 0;border-top:2px solid #ffffff3d}.oz b{color:var(--amber);font-weight:700}#p-duel .oz b{color:#ffb0bb}
 .dugme{display:inline-flex;gap:12px;align-items:center;background:var(--amber);color:var(--koyu);font-weight:800;line-height:1.2;text-decoration:none;border-radius:14px;padding:18px 26px;transition:scale .25s var(--yay)}.dugme:hover{scale:1.05}.dugme svg{width:20px;height:20px;flex:none}
 .alt{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:18px}.link{padding:8px 0;text-underline-offset:4px}
-.yakin{display:inline-block;background:#ff8496;color:var(--koyu);border-radius:10px;padding:6px 16px;font-weight:800;margin-bottom:12px}
 .capa{position:absolute;left:0}
 .hareket #yol1{height:520vh}.hareket #yol2{height:330vh}
 .hareket .kapi,.hareket .ipb{position:relative;z-index:1;margin-top:-100vh}.hareket #yol1{background:var(--amber)}.hareket #yol2{background:var(--vitrin)}
@@ -200,13 +199,12 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
       </div>
     </section>
 
-    <!-- 2) String Duel. Yayına çıkınca "yakin" satırını kaldır, .alt içine Rentville'deki gibi Play düğmesi ekle. -->
+    <!-- 2) String Duel -->
     <section id="yol2" class="yol">
       <span class="capa" id="duel"></span>
       <div class="sahne">
         <div class="manzara"><div class="geceg"></div><div class="yildiz"></div><div id="sokak2" class="dunya"></div><div id="perde2" class="perde"></div></div>
         <div id="p-duel" class="panel w">
-          <span class="yakin"><span data-lang-en>Coming soon</span><span data-lang-tr>Yakında</span></span>
           <h2 lang="en">String Duel</h2>
           <p class="vaat"><span data-lang-en>A string game for two on one phone. Take turns; drop it and you lose.</span><span data-lang-tr>Aynı telefonda iki kişilik ip oyunu. Sırayla oynanır, düşüren kaybeder.</span></p>
           <ul class="oz">
@@ -214,7 +212,7 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
             <li><span data-lang-en><b>Hints and expert mode.</b> Get help, or play without rings.</span><span data-lang-tr><b>İpucu ve uzman modu.</b> İster yardım al, ister halkasız oyna.</span></li>
             <li><span data-lang-en><b>Offline.</b> No connection needed to play.</span><span data-lang-tr><b>İnternetsiz.</b> Oynamak için bağlantı gerekmez.</span></li>
           </ul>
-          <div class="alt"><a class="link" data-lang-en href="string-duel/privacy-policy-en.html">Privacy policy</a><a class="link" data-lang-tr href="string-duel/privacy-policy.html">Gizlilik politikası</a></div>
+          <div class="alt"><a class="dugme" href="https://play.google.com/store/apps/details?id=com.bluelabsgames.cats_cradle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg><span data-lang-en>Get it on Google Play</span><span data-lang-tr>Google Play&#39;den indir</span></a><a class="link" data-lang-en href="string-duel/privacy-policy-en.html">Privacy policy</a><a class="link" data-lang-tr href="string-duel/privacy-policy.html">Gizlilik politikası</a></div>
         </div>
       </div>
     </section>
@@ -245,7 +243,7 @@ dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
     <div class="fo">
       <div><a class="mail" href="mailto:bluelabsgames@gmail.com">bluelabsgames@gmail.com</a><ul><li><a href="https://www.youtube.com/@BlueLabsGames" target="_blank" rel="noopener">YouTube: @BlueLabsGames</a></li></ul></div>
       <div><h3 lang="en">Rentville</h3><ul><li><a href="https://play.google.com/store/apps/details?id=com.bluelabsgames.rentville" target="_blank" rel="noopener">Google Play</a></li><li><a class="link" data-lang-en href="https://ozge07.github.io/rentville-privacy/privacy-policy-en.html">Privacy policy</a><a class="link" data-lang-tr href="https://ozge07.github.io/rentville-privacy/privacy-policy.html">Gizlilik politikası</a></li><li><a href="https://ozge07.github.io/rentville-privacy/data-deletion.html"><span data-lang-en>Data deletion</span><span data-lang-tr>Veri silme</span></a></li></ul></div>
-      <div><h3 lang="en">String Duel</h3><ul><li><a class="link" data-lang-en href="string-duel/privacy-policy-en.html">Privacy policy</a><a class="link" data-lang-tr href="string-duel/privacy-policy.html">Gizlilik politikası</a></li><li><a href="string-duel/data-deletion.html"><span data-lang-en>Data deletion</span><span data-lang-tr>Veri silme</span></a></li></ul></div>
+      <div><h3 lang="en">String Duel</h3><ul><li><a href="https://play.google.com/store/apps/details?id=com.bluelabsgames.cats_cradle" target="_blank" rel="noopener">Google Play</a></li><li><a class="link" data-lang-en href="string-duel/privacy-policy-en.html">Privacy policy</a><a class="link" data-lang-tr href="string-duel/privacy-policy.html">Gizlilik politikası</a></li><li><a href="string-duel/data-deletion.html"><span data-lang-en>Data deletion</span><span data-lang-tr>Veri silme</span></a></li></ul></div>
     </div>
     <p class="son">© <span id="year">2027</span> Blue Labs Games · <a href="assets/licenses.txt"><span data-lang-en>Licenses</span><span data-lang-tr>Lisanslar</span></a></p>
   </footer>
